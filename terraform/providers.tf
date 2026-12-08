@@ -5,6 +5,14 @@ terraform {
       version = "6.73.0"
     }
   }
+
+  backend "s3" {
+    bucket       = "lab-trfm-state"
+    key          = "eks-lab/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
+  }
 }
 
 provider "aws" {
@@ -15,7 +23,9 @@ provider "aws" {
     tags = {
       Project     = "aws-eks-terraform"
       Terraform   = "true"
-      Environment = "dev"
+      Environment = "lab"
     }
   }
 }
+
+  
